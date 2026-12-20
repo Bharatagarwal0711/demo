@@ -4,9 +4,16 @@ public:
         vector<int> ans(n);
 
         for(auto &arr: bookings){
-            for(int i=arr[0];i<=arr[1];i++){
-                ans[i-1] += arr[2];
-            }
+            ans[arr[0]-1] += arr[2];
+
+            if(arr[1] < n) ans[arr[1]] -= arr[2];
+        }
+
+        int sum = 0;
+
+        for(int i=0;i<n;i++){
+            sum += ans[i];
+            ans[i] = sum;
         }
 
         return ans;
